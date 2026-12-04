@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 이든X학원 2학기 정시·수시 모집 | N수생·반수생을 위한 완벽한 시스템</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --accent-color: #d32f2f;
+            --bg-light: #f8f9fa;
+            --text-dark: #212529;
+            --text-gray: #666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+            word-break: keep-all;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-shame {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .problem-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: -120px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .problem-quote {
+            margin-top: 30px;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 900;
+            color: var(--accent-color);
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+        }
+
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .sig-item {
+            padding: 40px;
+            border-radius: 20px;
+            background: #eef1f8;
+            border: 1px solid #d1d9e6;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .sig-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .pillar-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ccd1d9;
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #fff;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--primary-color);
+            background-color: #f8f9ff;
+        }
+
+        .pillar-card.active {
+            background-color: var(--primary-color);
+            color: #fff !important;
+        }
+
+        .pillar-card span {
+            display: block;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .pillar-card strong {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .pillar-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .pillar-card.active .pillar-content {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 15px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 0;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: modalSlideUp 0.3s ease-out;
+        }
+
+        @keyframes modalSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: fixed;
+            right: 30px;
+            top: 25px;
+            font-size: 35px;
+            color: #333;
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .close-modal:hover { color: #333; }
+
+        .management {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .guide-table {
+            background: #fff;
+            border: 1px solid #ccd1d9;
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .guide-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        .guide-row:last-child { border-bottom: none; }
+        .guide-label {
+            background: #f8f9fa;
+            width: 150px;
+            padding: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-right: 1px solid #eee;
+        }
+        .guide-value { padding: 20px; flex: 1; }
+
+        .manage-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            list-style: none;
+        }
+
+        .manage-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .manage-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .manage-item.active {
+            background: #fff;
+            color: var(--primary-color) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .manage-item strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .manage-item span {
+            display: block;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+        }
+
+        .manage-item.active span {
+            color: #666;
+        }
+
+        .manage-detail {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .manage-item.active .manage-detail {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .contact-info {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .signature-grid { grid-template-columns: 1fr; }
+            .section-title h2 { font-size: 1.8rem; }
+            section { padding: 50px 0; }
+            .pillar-card { padding: 20px; }
+            .modal-content { padding: 30px 20px; }
+            .manage-list { grid-template-columns: 1fr; }
+            .guide-row { flex-direction: column; }
+            .guide-label { width: 100%; border-right: none; border-bottom: 1px solid #eee; padding: 15px 20px; }
+            .guide-value { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="container hero-content">
+            <p>2026 대입 성공을 위한 마지막 퍼즐</p>
+            <h1>2026 이든X학원 2학기 모집!<br>정시·수시·N수생·반수생, 기적은 시스템이 만듭니다.</h1>
+        </div>
+    </header>
+
+    <section class="problem-shame">
+        <div class="container">
+            <div class="problem-card">
+                <h2>의지력에 아이의 성적을 맡기시겠습니까?</h2>
+                <p style="margin-top:20px; color:#555;">정시와 수시 사이, 불안감으로 흔들리는 2학기,<br>흔들리는 정신력을 잡아줄 강력한 통제 시스템이 필요할 때입니다.</p>
+                <p class="problem-quote">"내일부터 해야지 30번 외치니<br>2학기가 다 갔다"</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>2학기 모집 요강</h2>
+            </div>
+            <div class="guide-table">
+                <div class="guide-row">
+                    <div class="guide-label">모집 기간</div>
+                    <div class="guide-value">선착순 마감</div>
+                </div>
+                <div class="guide-row">
+                    <div class="guide-label">입학일</div>
+                    <div class="guide-value">상담 후 즉시 입학 가능</div>
+                </div>
+                <div class="guide-row">
+                    <div class="guide-label">모집 대상</div>
+                    <div class="guide-value">정시 준비생 · 수시 준비생 · N수생 · 반수생</div>
+                </div>
+                <div class="guide-row">
+                    <div class="guide-label">개강</div>
+                    <div class="guide-value">2학기 일정에 맞춰 순차 개강</div>
+                </div>
+                <div class="guide-row">
+                    <div class="guide-label">접수</div>
+                    <div class="guide-value">현장 방문 접수 또는 온라인 신청서 접수</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="javascript:void(0)" class="cta-button open-modal-btn">입학상담 신청하기</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>EDEN SIGNATURE</h2>
+                <p>단순 자습을 넘어 사고의 과정을 교정합니다.</p>
+            </div>
+            <div class="signature-grid">
+                <div class="sig-item">
+                    <h3>AI 기반 1:1 메타 인출 코칭</h3>
+                    <p style="margin-bottom: 15px;"><strong>"말로 명확히 설명하지 못하면 결코 아는 것이 아닙니다."</strong></p>
+                    <div style="font-size: 0.95rem; color: #444; line-height: 1.6;">
+                        <p style="margin-bottom: 12px;">
+                            <strong style="color: var(--primary-color);">AI 심층 분석 및 24시간 초밀착 질의응답</strong><br>
+                            지난 20년간 누적된 수능·학평·도교육청 기출문제와 EBS 수능특강 교재를 첨단 AI로 완벽하게 심층 분석했습니다. 24시간 언제든 명쾌한 해답을 제공하는 질의응답 시스템을 구축하여 학습의 흐름이 끊기지 않도록 지원합니다.
+                        </p>
+                        <p style="margin-bottom: 12px;">
+                            <strong style="color: var(--primary-color);">메타인지 기반 기출·EBS 완벽 연동 학습</strong><br>
+                            수능특강 단원에 맞춰 AI가 정밀 분석한 맞춤형 기출 자료를 메타인지 방식으로 학습합니다. 전 과목 수능 기출과 월별 모의고사의 핵심 개념을 반복 훈련하며, 단순 암기를 넘어 출제자의 진짜 의도를 꿰뚫는 시각을 기릅니다.
+                        </p>
+                        <p>
+                            <strong style="color: var(--primary-color);">골든타임 5분 인출 노트 & 1:1 대면 점검</strong><br>
+                            학습 직후 단 5분, 배운 핵심 내용을 '인출 노트'에 스스로 요약하고 백지에 쏟아내는 능동적 훈련을 선행합니다. 이후 전문 코칭 선생님과의 1:1 대면 점검을 통해 문제 풀이의 핵심 발상과 논리적 근거를 직접 입 밖으로 꺼내어 설명하도록 집요하게 검증하여 완벽한 장기 기억을 완성합니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="sig-item">
+                    <h3>수능 메타PRO분석</h3>
+                    <p style="margin-bottom: 15px; color: #555; font-size: 0.95rem;">
+                        단순한 채점은 '몇 점인지'만 알려주지만, 메타Pro 분석은 <strong>'채점 후 어디에 공부 시간을 집중적으로 투자해야 하는지'</strong>를 정확히 짚어주는 내비게이션입니다.
+                    </p>
+                    <div style="font-size: 0.95rem; color: #444; line-height: 1.6;">
+                        <p style="margin-bottom: 10px;">
+                            <strong style="color: var(--primary-color);">낭비되는 공부 시간 원천 차단</strong><br>
+                            학생들은 종종 이미 확실히 아는 문제를 다시 풀며 공부했다는 착각에 빠집니다. 메타인지 방식을 통해 진짜 아는 문제와 운으로 맞힌 점수를 철저히 분리하여, 불필요한 학습에 낭비되는 시간을 원천 차단합니다.
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <strong style="color: var(--primary-color);">진짜 투자해야 할 취약점 타격</strong><br>
+                            오답의 근본 원인을 깊이 있게 해부하여, 학생이 1분 1초도 헛되이 쓰지 않고 집중적으로 파고들어야 할 '진짜 약점' 영역만을 명확하게 짚어냅니다.
+                        </p>
+                        <p>
+                            <strong style="color: var(--primary-color);">정밀 보고서 및 1:1 맞춤 처방</strong><br>
+                            이 분석 결과를 과목별 3쪽 분량의 시각화된 보고서로 제공하여 뚜렷한 동기를 부여합니다. 이를 바탕으로 멘토가 1:1 역질문 PT를 진행해 학생에게 가장 시급한 최적의 맞춤 학습을 처방합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #fcfcfc;">
+        <div class="container">
+            <div class="section-title">
+                <h2>학습관리 시스템</h2>
+                <p style="font-weight: 700; color: var(--primary-color); margin-bottom: 15px;">빈틈없는 성적 향상 파이프라인, EDEN 시리즈</p>
+                <p style="max-width: 850px; margin: 0 auto; font-size: 1.05rem; color: #444; line-height: 1.7;">관리에서 멈추지 않고 성적 향상까지 이어지는 9가지 프로그램. 계획·실행·인출·점검이 매일 맞물리고, 메타인지와 AI 기출 분석이 결합된 이든만의 'EDEN 시리즈'가 2027 대입의 결과를 만듭니다.</p>
+                <p style="max-width: 850px; margin: 20px auto 0; font-size: 1rem; color: #555; line-height: 1.8; text-align: left; background: #fff; padding: 30px; border-radius: 16px; border: 1px solid #e5e8f0;">
+                    이든X학원의 학습관리는 30년 이상 대치동과 하남 미사강변도시 현장에서 수능 영어를 지도해 온 <strong style="color: var(--primary-color);">황붕주 원장</strong>이 직접 설계한 인출학습(Retrieval Practice) 기반의 자체 학습법 <strong style="color: var(--primary-color);">EMIS(Eden Make It Stick)</strong>를 근간으로 합니다. 코넬노트, 5분 인출노트, 마인드맵으로 이어지는 인출 훈련이 EDEN_CUE·EDEN_GO 단계 곳곳에 녹아 있어, '들었다'와 '안다'의 차이를 원천적으로 없애는 것이 이든만의 방식입니다.<br><br>
+                    여기에 이든관리형학습센터가 관리형독서실·관리형스터디카페를 운영하며 축적해 온 <strong style="color: var(--primary-color);">'앉는 힘'을 만드는 관리 노하우</strong>가 더해집니다. PDS 플래너로 계획과 실행을 매일 대조 점검하고, 그 결과는 <strong style="color: var(--primary-color);">META PRO 분석(확·찍·시·실·모 5단계, P점수·메타A점수)</strong>이라는 정량화된 보고서로 다시 학생과 학부모에게 돌아옵니다. '느낌'이 아니라 '숫자'로 약점을 짚어내는 이 리포트가 있기에, 2학기라는 짧은 시간 안에서도 공부의 방향을 헤매지 않고 가장 시급한 곳부터 집중할 수 있습니다.
+                </p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>01. PDS 플래너</span>
+                    <strong>계획하고, 실행하고, 스스로 점검합니다</strong>
+                    <p class="pillar-content">단순한 기록을 넘어 실행력을 키우는 플래너입니다. 월간·주간 계획을 세운 뒤 매일 실행 여부를 점검하며, 흔들리는 날에도 나만의 학습 패턴을 놓치지 않습니다.<br>💌 학습 시간과 학습 내용은 학부모님도 함께 확인하실 수 있습니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>02. EDEN_VOC</span>
+                    <strong>암기 속도가 4배 빨라집니다</strong>
+                    <p class="pillar-content">수능 필수 어휘부터 고난도 단어까지, 매일 80개 암기가 원칙입니다. 이미 아는 단어는 건너뛰고 모르는 단어만 반복하는 메타인지 테스트로, 장기기억에 가장 오래 남는 방식으로 외웁니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>03. 국어 필수 어휘</span>
+                    <strong>문해력의 뼈대, 어휘부터 단단하게</strong>
+                    <p class="pillar-content">고전 시가 필수 단어와 문법 핵심 개념어는 학생들이 가장 많이 막히는 구간입니다. EBS·수능 기출 어휘를 분석한 자료로 학습해, 읽히지 않던 지문이 읽히는 출발점을 만듭니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>04. EDEN_CUE</span>
+                    <strong>강의 직후 5분, 책을 덮고 꺼내 씁니다</strong>
+                    <p class="pillar-content">강의가 끝나면 아무것도 보지 않고 핵심 내용을 인출합니다. 💡 이 5분이 단기 기억을 장기 기억으로 바꾸고, 출제자의 시선으로 글을 읽는 안목까지 길러 줍니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>05. EDEN_GO</span>
+                    <strong>틀린 이유까지 찾아내는 AI 질의응답</strong>
+                    <p class="pillar-content">20년간의 기출을 100% 분석한 자료를 바탕으로, AI와 멘토가 풀이 과정을 처음부터 역추적합니다. 답을 알려주는 데서 멈추지 않고 잘못된 사고의 뿌리를 찾아 바로잡아, 같은 실수가 반복되지 않게 합니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>06. EDEN_KEY</span>
+                    <strong>오답에서 약점을 찾아 정확히 공략합니다</strong>
+                    <p class="pillar-content">매주 쌓인 오답 데이터를 분석해 학생별 취약 유형만 골라냅니다. 🎯 개인별 맞춤 유사 문항을 집중 학습하며, 약점을 확실한 강점으로 바꿉니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>07. EDEN_SYNC</span>
+                    <strong>과거의 기출과 현재의 EBS를 잇는 가장 완벽한 주파수</strong>
+                    <p class="pillar-content">최근 20년간 누적된 수능·학평·도교육청 기출문제와 최근 4년치 EBS 수능특강·수능완성의 방대한 데이터를 하나로 연결해, 학생이 체계적으로 학습하도록 설계했습니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>08. EDEN_REAL</span>
+                    <strong>더프 모의고사 실전 훈련</strong>
+                    <p class="pillar-content">겨울방학부터 더프 모의고사를 치러 수능 실전 감각을 일찍 완성합니다. 수능과 같은 타종 시스템과 소음, 환경 속에서 🔥 실전보다 더 실전 같은 훈련을 반복합니다.<br>📊 학기 중에도 매월 응시하며 전국 단위 위치와 성적 추이를 점검합니다.<br>🔍 성적 데이터로 취약점을 분석하고 수능 메타PRO 분석을 진행합니다.<br>🧭 분석 결과를 바탕으로 1:1 맞춤 학습 방향을 제시합니다.</p>
+                </div>
+                <div class="pillar-card" onclick="this.classList.toggle('active')">
+                    <span>09. EDEN_MAP</span>
+                    <strong>1:1 맞춤 진로진학 컨설팅</strong>
+                    <p class="pillar-content">입시 전문 컨설턴트 황붕주 원장이 학생의 생기부와 성적 추이를 정밀 분석합니다. 2027 대입 성공을 위한 가장 확실한 수시·정시 합격 로드맵을 설계합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="management">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #fff;">완벽한 통제, 몰입의 환경</h2>
+                <p style="color: rgba(255,255,255,0.7);">흔들리는 2학기를 수능 시계로 동기화합니다.</p>
+                <p style="max-width: 850px; margin: 25px auto 0; font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.8; text-align: left; background: rgba(255,255,255,0.07); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15);">
+                    정시와 수시 사이에서 흔들리는 고3, 하루하루가 아까운 N수생과 반수생에게 가장 필요한 것은 새로운 각오가 아니라 <strong style="color:#fff;">'무너지지 않는 하루의 틀'</strong>입니다. 이든관리형학습센터가 관리형독서실·관리형스터디카페로 운영해 오며 쌓아온 통제 노하우를 그대로 이든X학원의 학습관리에 이식했습니다. 08:00 의무 등원, 수능형 교시제, Digital Detox Zone, 3중 밀착 순찰은 어느 하나 새로 만든 구호가 아니라, 실제 좌석에서 매일 확인되어 온 시스템입니다.<br><br>
+                    특히 재수생·반수생에게는 <strong style="color:#fff;">더프 모의고사</strong>를 통한 실전 타종 훈련까지 더해, 수능 당일의 긴장과 시간 배분에 미리 익숙해지도록 만듭니다. 의지력이 흔들릴 때마다 이 시스템이 대신 버텨주기 때문에, 학생은 오직 '오늘 풀어야 할 문제'에만 집중하면 됩니다.
+                </p>
+            </div>
+            <div class="manage-list">
+                <div class="manage-item" onclick="this.classList.toggle('active')">
+                    <strong>01. 08:00 의무 등원제</strong>
+                    <span>시스템 개요: 재수생 매일 8시 정각 의무 등원 (일요일·공휴일은 의무같은 선택등원)</span>
+                    <p class="manage-detail">수능 1교시를 위한 뇌를 깨우는 시간. 수능 시계에 맞춰 가장 먼저 시작하며, 지각 시 엄격한 벌점이 부과됩니다. 일요일·공휴일은 강제하지 않는 선택등원이지만, 리듬이 끊기지 않도록 의무등원에 준하는 마음가짐으로 등원할 것을 강력히 권장합니다.</p>
+                </div>
+                <div class="manage-item" onclick="this.classList.toggle('active')">
+                    <strong>02. 수능형 교시제</strong>
+                    <span>시스템 개요: 실제 수능 시간표와 동일한 타종 시스템 운영</span>
+                    <p class="manage-detail">실전과 100% 동일한 생체 리듬 동기화. 교시 중 무단 출입을 통제하여 고도의 집중력을 훈련합니다.</p>
+                </div>
+                <div class="manage-item" onclick="this.classList.toggle('active')">
+                    <strong>03. Digital Detox Zone</strong>
+                    <span>시스템 개요: 등원 시 스마트폰 제출 및 학습용 태블릿 MDM 제어</span>
+                    <p class="manage-detail">유튜브, 웹서핑, 게임 등 학습 외 사이트 접속을 원천 차단하여 오직 인강 시청에만 몰입하도록 통제합니다.</p>
+                </div>
+                <div class="manage-item" onclick="this.classList.toggle('active')">
+                    <strong>04. 3중 밀착 순찰 및 벌점제</strong>
+                    <span>시스템 개요: 상시 순찰 모니터링 및 벌점 누적 시 강제 퇴원</span>
+                    <p class="manage-detail">졸음, 딴짓, 친목 행위 등 면학 분위기를 저해하는 요소에 대해 무관용 원칙을 적용하여 최상의 환경을 유지합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2>지금 바로, 기적을 예약하세요.</h2>
+            <p>한정된 좌석으로 조기 마감이 예상됩니다.</p>
+            <a href="javascript:void(0)" class="cta-button open-modal-btn" style="margin: 20px 0;">입학상담 신청하기</a>
+            <p>미사강변대로 80, 그린프라자 7층 이든X학원</p>
+            <p style="margin-top: 30px; font-size: 0.8rem; color: #888;">&copy; 2026 이든X학원. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 입학 신청 팝업 모달 -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="registration-container" style="max-width: 650px; margin: 0 auto; padding: 40px 20px; background-color: #fff;">
+                <h3 style="text-align: center; color: #333; margin-top: 0;">2026 이든X학원 2학기 정시·수시 모집 상담 신청</h3>
+                <form id="summer-school-form">
+
+                    <!-- 학생 이름 -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">학생 이름</label>
+                        <input type="text" id="f_student_name" name="student_name" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" placeholder="학생 이름을 입력하세요">
+                    </div>
+
+                    <!-- 학교 이름 -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">학교 이름</label>
+                        <input type="text" id="f_school_name" name="school_name" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" placeholder="학교명을 입력하세요 (예: 미사고등학교)">
+                    </div>
+
+                    <!-- ★ 유형 선택 (정시/수시/N수생/반수생) -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">지원 유형 선택</label>
+                        <select id="f_grade" name="grade" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="">지원 유형을 선택하세요</option>
+                            <option value="고3(정시)">고등학교 3학년 - 정시 준비</option>
+                            <option value="고3(수시)">고등학교 3학년 - 수시 준비</option>
+                            <option value="N수생">N수생</option>
+                            <option value="반수생">반수생</option>
+                        </select>
+                    </div>
+
+                    <!-- 연락처 -->
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">학부모 연락처</label>
+                        <input type="tel" id="f_parent_phone" name="parent_phone" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" placeholder="010-0000-0000">
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">학생 연락처</label>
+                        <input type="tel" id="f_student_phone" name="student_phone" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" placeholder="010-0000-0000">
+                    </div>
+
+                    <!-- ★ 집중 과목 선택 (필수) -->
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold; color: var(--primary-color);">
+                            이번 2학기에 가장 집중하고 싶은 과목 (다중 선택 가능)
+                            <span style="color: #d32f2f; margin-left: 4px;">*</span>
+                        </label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <label><input type="checkbox" name="focus_subject" value="국어"> 국어</label>
+                            <label><input type="checkbox" name="focus_subject" value="수학"> 수학</label>
+                            <label><input type="checkbox" name="focus_subject" value="영어"> 영어</label>
+                            <label><input type="checkbox" name="focus_subject" value="탐구"> 탐구</label>
+                            <label><input type="checkbox" name="focus_subject" value="한국사"> 한국사</label>
+                            <label><input type="checkbox" name="focus_subject" value="자기주도학습"> 자기주도학습 습관 형성</label>
+                        </div>
+                    </div>
+
+                    <!-- ★ 학습 개선점 (필수) -->
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold; color: var(--primary-color);">
+                            현재 학생이 학습에서 가장 개선하고 싶은 점은 무엇인가요? (복수 선택 가능)
+                            <span style="color: #d32f2f; margin-left: 4px;">*</span>
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem;">
+                            <label><input type="checkbox" name="improvement" value="엉덩이 힘"> 엉덩이 힘 부족 (집중력 부족)</label>
+                            <label><input type="checkbox" name="improvement" value="스마트폰"> 스마트폰/미디어 유혹</label>
+                            <label><input type="checkbox" name="improvement" value="실천력"> 작심삼일 계획 (낮은 실천율)</label>
+                            <label><input type="checkbox" name="improvement" value="공부방법"> 효율적인 공부 방법 부재</label>
+                            <label><input type="checkbox" name="improvement" value="생활패턴"> 2학기 슬럼프 (생활 패턴 붕괴)</label>
+                            <label><input type="checkbox" name="improvement" value="동기부여"> 동기 부족 (불분명한 목표)</label>
+                            <label><input type="checkbox" name="improvement" value="시험불안"> 시험 불안/과도한 스트레스</label>
+                        </div>
+                    </div>
+
+                    <!-- ★ 영어 애로사항 (필수) -->
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 1px solid #eee;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold; border-left: 4px solid var(--accent-color); padding-left: 10px;">
+                            [영어] 바로잡고 싶은 부분
+                            <span style="color: #d32f2f; margin-left: 4px;">*</span>
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: #555;">
+                            <label><input type="checkbox" name="english_issue" value="어휘력"> 어휘력 부족 (암기 기피)</label>
+                            <label><input type="checkbox" name="english_issue" value="문법"> 문법 개념 미비 (구조 분석 불가)</label>
+                            <label><input type="checkbox" name="english_issue" value="속도/문해력"> 독해 속도 및 문해력 부족</label>
+                            <label><input type="checkbox" name="english_issue" value="서술형"> 서술형/내신 주관식 대비 불안</label>
+                        </div>
+                    </div>
+
+                    <!-- ★ 수학 애로사항 (필수) -->
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 1px solid #eee;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold; border-left: 4px solid var(--accent-color); padding-left: 10px;">
+                            [수학] 바로잡고 싶은 부분
+                            <span style="color: #d32f2f; margin-left: 4px;">*</span>
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: #555;">
+                            <label><input type="checkbox" name="math_issue" value="눈팅학습"> '눈팅' 학습 (개념-적용 괴리)</label>
+                            <label><input type="checkbox" name="math_issue" value="심화기피"> 심화/킬러 문항 기피</label>
+                            <label><input type="checkbox" name="math_issue" value="연산실수"> 고질적인 연산/풀이 실수</label>
+                            <label><input type="checkbox" name="math_issue" value="오답관리"> 형식적인 오답 관리</label>
+                            <label><input type="checkbox" name="math_issue" value="기초결손"> 이전 과정의 구멍 (결손)</label>
+                            <label><input type="checkbox" name="math_issue" value="진도불안"> 진도 강박과 막연한 불안</label>
+                        </div>
+                    </div>
+
+                    <!-- ★ 국어·탐구 (필수) -->
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 1px solid #eee;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold; border-left: 4px solid var(--accent-color); padding-left: 10px;">
+                            [국어·탐구·학습밸런스] 바로잡고 싶은 부분
+                            <span style="color: #d32f2f; margin-left: 4px;">*</span>
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: #555;">
+                            <label><input type="checkbox" name="general_issue" value="국어문해력"> 국어 문해력 및 시간 부족</label>
+                            <label><input type="checkbox" name="general_issue" value="탐구방치"> 탐구 과목(사탐/과탐) 방치</label>
+                            <label><input type="checkbox" name="general_issue" value="밸런스붕괴"> 주객전도형 학습 (밸런스 붕괴)</label>
+                            <label><input type="checkbox" name="general_issue" value="양치기"> 깊이 없는 양치기식 공부</label>
+                        </div>
+                    </div>
+
+                    <!-- ★ 방문 상담 날짜 및 시간 (주말 일요일 추가) -->
+                    <div style="margin-bottom: 25px; border: 1px solid #eee; padding: 20px; border-radius: 12px;">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">방문 상담 희망 날짜</label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="date" id="consult_date" name="consult_date" required style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" oninput="updateDayOfWeek()">
+                                <span id="day-of-week-display" style="font-weight: 700; color: var(--primary-color); font-size: 1rem; min-width: 60px; text-align: center;"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: bold;">방문 상담 시간</label>
+
+                            <!-- 주중 -->
+                            <div id="time-slots-weekday">
+                                <p style="font-size: 0.8rem; color: #1a237e; font-weight: 600; margin-bottom: 8px;">주중 (월~금)</p>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;" class="time-grid">
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="10:00"> 10:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="11:00"> 11:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="13:30"> 13:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="14:30"> 14:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="20:00"> 20:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="21:00"> 21:00</label>
+                                </div>
+                            </div>
+
+                            <!-- ★ 토요일 (10:00 ~ 15:30, 5개 시간) -->
+                            <div id="time-slots-saturday" style="display:none;">
+                                <p style="font-size: 0.8rem; color: #1565c0; font-weight: 600; margin-bottom: 8px;">토요일</p>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;" class="time-grid">
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="10:00"> 10:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="11:00"> 11:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="13:30"> 13:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="14:30"> 14:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="15:30"> 15:30</label>
+                                </div>
+                            </div>
+
+                            <!-- ★ 일요일 (신규 운영 추가) -->
+                            <div id="time-slots-sunday" style="display:none;">
+                                <p style="font-size: 0.8rem; color: #d32f2f; font-weight: 600; margin-bottom: 8px;">일요일</p>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;" class="time-grid">
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="10:00"> 10:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="11:00"> 11:00</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="13:30"> 13:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="14:30"> 14:30</label>
+                                    <label style="font-size: 0.9rem; border: 1px solid #ddd; padding: 8px; text-align: center; border-radius: 6px; cursor: pointer;"><input type="radio" name="consult_time" value="15:30"> 15:30</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 기타 문의 -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">문의 및 건의사항 (추가 고민사항)</label>
+                        <textarea id="f_message" name="message" rows="4" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" placeholder="기타 궁금하신 점이나 학생의 특이사항을 자유롭게 적어주세요."></textarea>
+                    </div>
+
+                    <!-- 개인정보 동의 -->
+                    <div style="margin-bottom: 25px; font-size: 0.85rem; color: #666; border-top: 1px solid #eee; padding-top: 15px;">
+                        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="privacy_agree" required style="margin-top: 3px;">
+                            <span>[필수] 개인정보 수집 및 이용에 동의합니다. (상담 예약 및 학원 안내 서비스 제공 목적)</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" style="width: 100%; padding: 18px; background-color: var(--primary-color); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s;">상담 신청하기</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #888; margin-top: 15px;">신청 후 담당 선생님이 순차적으로 확인 전화를 드립니다.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ── 요일 표시 + 시간 슬롯 전환 ── */
+        const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+        function updateDayOfWeek() {
+            const dateInput = document.getElementById('consult_date');
+            const display   = document.getElementById('day-of-week-display');
+            const wdSlot    = document.getElementById('time-slots-weekday');
+            const satSlot   = document.getElementById('time-slots-saturday');
+            const sunSlot   = document.getElementById('time-slots-sunday');
+
+            // 모든 라디오 초기화
+            document.querySelectorAll('input[name="consult_time"]').forEach(r => r.checked = false);
+
+            if (!dateInput.value) {
+                display.textContent = '';
+                wdSlot.style.display = 'block';
+                satSlot.style.display = 'none';
+                sunSlot.style.display = 'none';
+                return;
+            }
+
+            const [y, m, d] = dateInput.value.split('-').map(Number);
+            const date = new Date(y, m - 1, d);
+            const day  = date.getDay(); // 0=일, 6=토
+
+            display.textContent = `(${DAYS[day]})`;
+            display.style.color = day === 0 ? '#d32f2f' : day === 6 ? '#1565c0' : '#1a237e';
+
+            wdSlot.style.display  = (day >= 1 && day <= 5) ? 'block' : 'none';
+            satSlot.style.display = (day === 6)            ? 'block' : 'none';
+            sunSlot.style.display = (day === 0)            ? 'block' : 'none';
+        }
+
+        /* ── 체크박스 필수 그룹 검증 ── */
+        function validateCheckboxGroups() {
+            const groups = [
+                { name: 'focus_subject',  label: '집중하고 싶은 과목' },
+                { name: 'improvement',    label: '개선하고 싶은 점' },
+                { name: 'english_issue',  label: '[영어] 바로잡고 싶은 부분' },
+                { name: 'math_issue',     label: '[수학] 바로잡고 싶은 부분' },
+                { name: 'general_issue',  label: '[국어·탐구·학습밸런스] 바로잡고 싶은 부분' },
+            ];
+            for (const g of groups) {
+                if (!document.querySelector(`input[name="${g.name}"]:checked`)) {
+                    alert(`'${g.label}'은(는) 필수 선택 항목입니다.\n하나 이상 선택해 주세요.`);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /* ── 폼 제출 ── */
+        const form = document.getElementById('summer-school-form');
+
+        // ★ 배포 후 새 URL로 교체하세요
+        const scriptURL = "https://script.google.com/macros/s/AKfycbwNTv1Nth8xt0AK9P6ataCtTnnwbcYX5R78bspS5MD_gLDtkQSHnnyM3Of4VEn9xHGe/exec";
+
+        function getChecked(name) {
+            return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>el.value).join(', ');
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!validateCheckboxGroups()) return;
+
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerText = "제출 중입니다...";
+
+            // URLSearchParams로 직접 key=value 구성
+            const params = new URLSearchParams();
+            params.append('student_name',  document.getElementById('f_student_name').value.trim());
+            params.append('school_name',   document.getElementById('f_school_name').value.trim());
+            params.append('grade',         document.getElementById('f_grade').value);
+            params.append('parent_phone',  document.getElementById('f_parent_phone').value.trim());
+            params.append('student_phone', document.getElementById('f_student_phone').value.trim());
+            params.append('focus_subject', getChecked('focus_subject'));
+            params.append('improvement',   getChecked('improvement'));
+            params.append('english_issue', getChecked('english_issue'));
+            params.append('math_issue',    getChecked('math_issue'));
+            params.append('general_issue', getChecked('general_issue'));
+            params.append('consult_date',  document.getElementById('consult_date').value);
+            params.append('consult_time',  (document.querySelector('input[name="consult_time"]:checked') || {value:''}).value);
+            params.append('message',       document.getElementById('f_message').value.trim());
+
+            fetch(scriptURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(function() {
+                alert('상담 신청이 성공적으로 접수되었습니다!\n담당 선생님이 확인 후 연락드립니다.');
+                form.reset();
+                document.getElementById('day-of-week-display').textContent = '';
+                document.getElementById('time-slots-weekday').style.display = 'block';
+                document.getElementById('time-slots-saturday').style.display = 'none';
+                document.getElementById('time-slots-sunday').style.display = 'none';
+                btn.disabled = false;
+                btn.innerText = "상담 신청하기";
+            })
+            .catch(function(err) {
+                alert('전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
+                console.error(err);
+                btn.disabled = false;
+                btn.innerText = "상담 신청하기";
+            });
+        });
+
+                /* ── 모달 제어 ── */
+        const modal    = document.getElementById('applyModal');
+        const openBtns = document.querySelectorAll('.open-modal-btn');
+        const closeBtn = document.querySelector('.close-modal');
+
+        openBtns.forEach(btn => { btn.onclick = () => modal.classList.add('active'); });
+        closeBtn.onclick = () => modal.classList.remove('active');
+        window.onclick = (event) => { if (event.target == modal) modal.classList.remove('active'); };
+    </script>
+</body>
+</html>
