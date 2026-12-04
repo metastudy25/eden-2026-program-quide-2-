@@ -141,6 +141,15 @@
             color: var(--primary-color);
         }
 
+        .faq-list { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; margin-bottom: 12px; padding: 0 22px; }
+        .faq-item summary { cursor: pointer; padding: 18px 0; font-weight: 700; color: var(--text-dark); list-style: none; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: "+"; float: right; color: var(--primary-color); font-size: 1.3rem; line-height: 1; }
+        .faq-item[open] summary::after { content: "−"; }
+        .faq-q { color: var(--primary-color); margin-right: 6px; }
+        .faq-item p { padding: 0 0 18px; color: #555; line-height: 1.8; }
+
         .pillars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -385,8 +394,8 @@
         <div class="container">
             <div class="problem-card">
                 <h2>의지력에 아이의 성적을 맡기시겠습니까?</h2>
-                <p style="margin-top:20px; color:#555;">정시와 수시 사이, 불안감으로 흔들리는 2학기,<br>흔들리는 정신력을 잡아줄 강력한 통제 시스템이 필요할 때입니다.</p>
-                <p class="problem-quote">"내일부터 해야지 30번 외치니<br>2학기가 다 갔다"</p>
+                <p style="margin-top:20px; color:#555;">정시와 수시 사이, 불안감으로 흔들리는 겨울방학 앞에서,<br>흔들리는 정신력을 잡아줄 강력한 통제 시스템이 필요할 때입니다.</p>
+                <p class="problem-quote">"내일부터 해야지 30번 외치니<br>겨울방학이 다 갔다"</p>
             </div>
         </div>
     </section>
@@ -394,7 +403,7 @@
     <section style="background-color: #fff;">
         <div class="container">
             <div class="section-title">
-                <h2>2학기 모집 요강</h2>
+                <h2>겨울방학 재수생 모집 요강</h2>
             </div>
             <div class="guide-table">
                 <div class="guide-row">
@@ -410,8 +419,8 @@
                     <div class="guide-value">정시 준비생 · 수시 준비생 · N수생 · 반수생</div>
                 </div>
                 <div class="guide-row">
-                    <div class="guide-label">개강</div>
-                    <div class="guide-value">2학기 일정에 맞춰 순차 개강</div>
+                    <div class="guide-label">재수생 개강</div>
+                    <div class="guide-value">1차 1월 4일 · 2차 2월 1일 · 3차 2월 15일</div>
                 </div>
                 <div class="guide-row">
                     <div class="guide-label">접수</div>
@@ -481,7 +490,7 @@
                 <p style="max-width: 850px; margin: 0 auto; font-size: 1.05rem; color: #444; line-height: 1.7;">관리에서 멈추지 않고 성적 향상까지 이어지는 9가지 프로그램. 계획·실행·인출·점검이 매일 맞물리고, 메타인지와 AI 기출 분석이 결합된 이든만의 'EDEN 시리즈'가 2028학년도 대입(2027년 치르는 입시)의 결과를 만듭니다.</p>
                 <p style="max-width: 850px; margin: 20px auto 0; font-size: 1rem; color: #555; line-height: 1.8; text-align: left; background: #fff; padding: 30px; border-radius: 16px; border: 1px solid #e5e8f0;">
                     이든X학원의 학습관리는 30년 이상 대치동과 하남 미사강변도시 현장에서 수능 영어를 지도해 온 <strong style="color: var(--primary-color);">황붕주 원장</strong>이 직접 설계한 인출학습(Retrieval Practice) 기반의 자체 학습법 <strong style="color: var(--primary-color);">EMIS(Eden Make It Stick)</strong>를 근간으로 합니다. 코넬노트, 5분 인출노트, 마인드맵으로 이어지는 인출 훈련이 EDEN_CUE·EDEN_GO 단계 곳곳에 녹아 있어, '들었다'와 '안다'의 차이를 원천적으로 없애는 것이 이든만의 방식입니다.<br><br>
-                    여기에 이든관리형학습센터가 관리형독서실·관리형스터디카페를 운영하며 축적해 온 <strong style="color: var(--primary-color);">'앉는 힘'을 만드는 관리 노하우</strong>가 더해집니다. PDS 플래너로 계획과 실행을 매일 대조 점검하고, 그 결과는 <strong style="color: var(--primary-color);">META PRO 분석(확·찍·시·실·모 5단계, P점수·메타A점수)</strong>이라는 정량화된 보고서로 다시 학생과 학부모에게 돌아옵니다. '느낌'이 아니라 '숫자'로 약점을 짚어내는 이 리포트가 있기에, 2학기라는 짧은 시간 안에서도 공부의 방향을 헤매지 않고 가장 시급한 곳부터 집중할 수 있습니다.
+                    여기에 이든관리형학습센터가 관리형독서실·관리형스터디카페를 운영하며 축적해 온 <strong style="color: var(--primary-color);">'앉는 힘'을 만드는 관리 노하우</strong>가 더해집니다. PDS 플래너로 계획과 실행을 매일 대조 점검하고, 그 결과는 <strong style="color: var(--primary-color);">META PRO 분석(확·찍·시·실·모 5단계, P점수·메타A점수)</strong>이라는 정량화된 보고서로 다시 학생과 학부모에게 돌아옵니다. '느낌'이 아니라 '숫자'로 약점을 짚어내는 이 리포트가 있기에, 겨울방학이라는 짧은 시간 안에서도 공부의 방향을 헤매지 않고 가장 시급한 곳부터 집중할 수 있습니다.
                 </p>
             </div>
             <div class="pillars-grid">
@@ -538,7 +547,7 @@
         <div class="container">
             <div class="section-title">
                 <h2 style="color: #fff;">완벽한 통제, 몰입의 환경</h2>
-                <p style="color: rgba(255,255,255,0.7);">흔들리는 2학기를 수능 시계로 동기화합니다.</p>
+                <p style="color: rgba(255,255,255,0.7);">흔들리는 겨울방학을 수능 시계로 동기화합니다.</p>
                 <p style="max-width: 850px; margin: 25px auto 0; font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.8; text-align: left; background: rgba(255,255,255,0.07); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15);">
                     정시와 수시 사이에서 흔들리는 고3, 하루하루가 아까운 N수생과 반수생에게 가장 필요한 것은 새로운 각오가 아니라 <strong style="color:#fff;">'무너지지 않는 하루의 틀'</strong>입니다. 이든관리형학습센터가 관리형독서실·관리형스터디카페로 운영해 오며 쌓아온 통제 노하우를 그대로 이든X학원의 학습관리에 이식했습니다. 08:00 의무 등원, 수능형 교시제, Digital Detox Zone, 3중 밀착 순찰은 어느 하나 새로 만든 구호가 아니라, 실제 좌석에서 매일 확인되어 온 시스템입니다.<br><br>
                     특히 재수생·반수생에게는 <strong style="color:#fff;">더프 모의고사</strong>를 통한 실전 타종 훈련까지 더해, 수능 당일의 긴장과 시간 배분에 미리 익숙해지도록 만듭니다. 의지력이 흔들릴 때마다 이 시스템이 대신 버텨주기 때문에, 학생은 오직 '오늘 풀어야 할 문제'에만 집중하면 됩니다.
@@ -565,6 +574,57 @@
                     <span>시스템 개요: 상시 순찰 모니터링 및 벌점 누적 시 강제 퇴원</span>
                     <p class="manage-detail">졸음, 딴짓, 친목 행위 등 면학 분위기를 저해하는 요소에 대해 무관용 원칙을 적용하여 최상의 환경을 유지합니다.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="background-color: #fcfcfc;">
+        <div class="container">
+            <div class="section-title">
+                <h2>N수생 학부모님이 자주 묻는 질문</h2>
+                <p>상담 전에 가장 많이 궁금해하시는 10가지를 모았습니다.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q1.</span> 수강료와 운영 방식은 어떻게 되나요?</summary>
+                    <p>수강료와 등록 기간은 학생의 상황에 따라 안내해 드립니다. 정확한 내용은 상담 시 안내해 드립니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q2.</span> 하루 일과는 어떻게 흘러가나요?</summary>
+                    <p>08:00 의무 등원으로 하루를 시작해 수능형 교시제에 맞춰 공부합니다. 계획 → 실행 → 인출 → 점검이 매일 이어지는 구조입니다. 야간 학습 시간은 상담 시 안내해 드립니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q3.</span> 혼자 공부하다 무너지면 어떻게 하나요?</summary>
+                    <p>의지력에 맡기지 않는 것이 이든의 방식입니다. 08:00 의무 등원, 수능형 교시제, Digital Detox Zone, 3중 밀착 순찰 및 벌점제가 '무너지지 않는 하루의 틀'을 만들고, PDS 플래너로 계획과 실행을 매일 대조합니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q4.</span> 스마트폰 때문에 집중이 안 되는데 괜찮을까요?</summary>
+                    <p>Digital Detox Zone을 운영해 공부 시간의 방해 요소를 차단합니다. 구체적인 운영 방식은 상담 시 안내해 드립니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q5.</span> 학습 내용과 공부 시간을 학부모가 확인할 수 있나요?</summary>
+                    <p>PDS 플래너를 통해 학습 시간과 학습 내용을 학부모님도 함께 확인하실 수 있습니다. 확인 방법은 상담 시 안내해 드립니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q6.</span> 우리 아이에게 맞게 공부하나요, 단체로 하나요?</summary>
+                    <p>EDEN_KEY가 매주 누적된 오답에서 학생별 취약 유형만 골라 맞춤 유사 문항을 제공하고, EDEN_GO는 풀이 과정을 역추적해 잘못된 사고의 뿌리를 바로잡습니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q7.</span> 성적이 오르는 원리가 무엇인가요?</summary>
+                    <p>오래 앉아 있는 것만으로는 성적이 오르지 않습니다. 강의 직후 책을 덮고 5분간 꺼내 쓰는 EDEN_CUE, 하루 80개 EDEN_VOC, 최근 20년 기출과 최근 4년치 EBS를 잇는 EDEN_SYNC로 '인출'과 '티코칭'이 매일 이어집니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q8.</span> 실전 감각은 어떻게 키우나요?</summary>
+                    <p>EDEN_REAL로 겨울방학부터 더프 모의고사를 치르고, 학기 중에도 매월 응시합니다. 수능과 같은 타종 시스템과 소음 환경에서 훈련하고, 성적 데이터로 수능 메타PRO 분석을 진행합니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q9.</span> 입시 전략과 원서 상담도 받을 수 있나요?</summary>
+                    <p>EDEN_MAP에서 황붕주 원장이 생기부와 성적 추이를 분석해 수시·정시 로드맵을 1:1로 설계합니다. 자세한 내용은 상담 시 안내해 드립니다.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q">Q10.</span> 누가 지도하고, 상담은 어떻게 신청하나요?</summary>
+                    <p>황붕주 원장은 대치동 20년을 포함해 대입 지도 30년, 前 강남구청 인터넷수능방송 영어 강사, 前 경향신문 모의고사 외국어영역 출제위원입니다. 상단의 '입학상담 신청하기' 버튼 또는 현장 방문으로 상담을 신청하실 수 있습니다.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -624,7 +684,7 @@
                     <!-- ★ 집중 과목 선택 (필수) -->
                     <div style="margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
                         <label style="display: block; margin-bottom: 10px; font-weight: bold; color: var(--primary-color);">
-                            이번 2학기에 가장 집중하고 싶은 과목 (다중 선택 가능)
+                            이번 겨울방학에 가장 집중하고 싶은 과목 (다중 선택 가능)
                             <span style="color: #d32f2f; margin-left: 4px;">*</span>
                         </label>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -648,7 +708,7 @@
                             <label><input type="checkbox" name="improvement" value="스마트폰"> 스마트폰/미디어 유혹</label>
                             <label><input type="checkbox" name="improvement" value="실천력"> 작심삼일 계획 (낮은 실천율)</label>
                             <label><input type="checkbox" name="improvement" value="공부방법"> 효율적인 공부 방법 부재</label>
-                            <label><input type="checkbox" name="improvement" value="생활패턴"> 2학기 슬럼프 (생활 패턴 붕괴)</label>
+                            <label><input type="checkbox" name="improvement" value="생활패턴"> 겨울방학 슬럼프 (생활 패턴 붕괴)</label>
                             <label><input type="checkbox" name="improvement" value="동기부여"> 동기 부족 (불분명한 목표)</label>
                             <label><input type="checkbox" name="improvement" value="시험불안"> 시험 불안/과도한 스트레스</label>
                         </div>
